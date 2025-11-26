@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html ng-app>
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Addition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-init="x=0; y=0; clicked=false">
+
+<h2>Addition Using AngularJS</h2>
+
+Enter Number 1:
+<input type="number" ng-model="x"><br><br>
+
+Enter Number 2:
+<input type="number" ng-model="y"><br><br>
+
+<button ng-click="sum = (x*1) + (y*1); clicked=true">
+    Add
+</button>
+
+<h3 ng-show="clicked">
+    Result: <span ng-bind="sum"></span>
+</h3>
+
+</body>
+</html>

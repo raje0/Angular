@@ -1,0 +1,39 @@
+ng version
+npm install -g @angular/cli
+ng new input-app
+
+Create file in src/app/app.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './app.html'
+})
+export class AppComponent {
+  userName: string = ''; 
+}
+
+Create file in src/app/app.html
+<h2>Simple Angular Component Example</h2>
+
+Enter Your Name:
+<input type="text" [(ngModel)]="userName">
+
+<br><br>
+
+<b>You entered:</b> {{ userName }}
+
+main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/app';
+
+bootstrapApplication(AppComponent, appConfig)
+  .catch((err) => console.error(err));
+
+
+Run the Angular App
+ng serve --open

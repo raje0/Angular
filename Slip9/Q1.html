@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Company (ID + Workforce > 30)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="myCtrl">
+
+    <h2>Find Company With Workforce > 30 (Using ID Search)</h2>
+
+    <button ng-click="findById()">Find Company</button>
+
+    <br><br>
+
+    <b>Company Name:</b> {{ result.name }} <br>
+    <b>Workforce:</b> {{ result.workforce }} <br>
+    <b>Message:</b> {{ result.message }}
+
+    <script>
+        let app = angular.module("myApp", []);
+
+        app.controller("myCtrl", function($scope) {
+
+            $scope.companies = [
+                {id: 1, name: 'Google', workforce: 25},
+                {id: 2, name: 'TCS', workforce: 40},
+                {id: 3, name: 'Infosys', workforce: 55},
+                {id: 4, name: 'Adobe', workforce: 20}
+            ];
+            $scope.targetId = 2;   
+            $scope.result = {};
+            $scope.findById = function () {
+                let found = null;
+                for (let i = 0; i < $scope.companies.length; i++) {
+                    if ($scope.companies[i].id == $scope.targetId) {
+                        found = $scope.companies[i];
+                        break;
+                    }
+                }
+
+                if (found) {
+                    if (found.workforce > 30) {
+                        $scope.result = {
+                            name: found.name,
+                            workforce: found.workforce,
+                            message: "Workforce is greater than 30"
+                        };
+                    } else {
+                        $scope.result = {
+                            name: found.name,
+                            workforce: found.workforce,
+                            message: "Workforce is NOT greater than 30"
+                        };
+                    }
+                } else {
+                    $scope.result = {
+                        name: "Not Found",
+                        workforce: "-",
+                        message: "Company with this ID does not exist"
+                    };
+                }
+            };
+
+        });
+    </script>
+
+</body>
+</html>

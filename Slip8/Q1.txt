@@ -1,0 +1,83 @@
+ng version
+npm install -g @angular/cli
+ng new api-app
+
+create a file in src/app/api.service.ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+
+  private apiURL = "https://jsonplaceholder.typicode.com/users";
+
+  constructor(private http: HttpClient) {}
+
+  getUsers(): Observable<any> {
+    return this.http.get(this.apiURL);
+  }
+}
+
+app.html
+<h2>Users Fetched from API</h2>
+
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>City</th>
+  </tr>
+
+  <tr *ngFor="let u of users">
+    <td>{{ u.firstName }} {{ u.lastName }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.address.city }}</td>
+  </tr>
+</table>
+
+app.ts
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, HttpClientModule],
+  templateUrl: './app.html'
+})
+export class AppComponent implements OnInit {
+
+  users: any[] = [];
+  loading = true;
+  apiURL = "https://dummyjson.com/users";
+
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    this.http.get<any>(this.apiURL).subscribe({
+      next: (res) => {
+        this.users = res.users;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
+    });
+  }
+}
+
+main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/app';
+
+bootstrapApplication(AppComponent)
+  .catch((err) => console.error(err));
+
+
+
+ng serve --open

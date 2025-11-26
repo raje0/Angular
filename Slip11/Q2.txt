@@ -1,0 +1,43 @@
+ng version
+npm install -g @angular/cli
+ng new basketball-app
+cd basketball-app
+
+open src/app.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './app.html'
+})
+export class AppComponent {
+  students = [
+    { name: 'Niraj', game: 'Basketball' },
+    { name: 'Riya', game: 'Football' },
+    { name: 'Komal', game: 'Basketball' },
+    { name: 'Aditya', game: 'Cricket' },
+    { name: 'Karan', game: 'Basketball' }
+  ];
+
+  basketballPlayers = this.students
+    .filter(student => student.game === 'Basketball')
+    .map(student => student.name);
+}
+
+open app.html
+<h2>Students Who Play Basketball</h2>
+
+<ul>
+  <li *ngFor="let name of basketballPlayers">
+    {{ name }}
+  </li>
+</ul>
+
+
+
+
+
+ng serve --open

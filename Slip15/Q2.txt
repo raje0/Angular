@@ -1,0 +1,43 @@
+ng version
+npm install -g @angular/cli
+ng new marks-app
+cd marks-app
+
+open app.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './app.html'
+})
+export class AppComponent {
+
+  students = [
+    { name: 'Niraj', marks: 90 },
+    { name: 'Komal', marks: 70 },
+    { name: 'Aditya', marks: 85 },
+    { name: 'Riya', marks: 92 },
+    { name: 'Karan', marks: 60 }
+  ];
+
+
+  topperStudents = this.students
+    .filter(s => s.marks >= 85)     
+    .map(s => s.name);              
+}
+
+
+open app.html
+<h2>Students Who Scored 85% or Above</h2>
+
+<ul>
+  <li *ngFor="let s of topperStudents">
+    {{ s }}
+  </li>
+</ul>
+
+
+ng serve --open

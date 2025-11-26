@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Employee With Salary > 25000</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="empCtrl">
+
+    <h2>Find Employee with Salary > 25000 (Using ID Search)</h2>
+
+    <button ng-click="findById()">Find Employee</button>
+
+    <br><br>
+
+    <b>Employee Name:</b> {{ result.name }} <br>
+    <b>Salary:</b> {{ result.salary }} <br>
+    <b>Message:</b> {{ result.message }}
+
+    <script>
+        let app = angular.module("myApp", []);
+
+        app.controller("empCtrl", function($scope) {
+
+            // Employee Array
+            $scope.employees = [
+                {id: 1, name: 'Niraj', salary: 20000},
+                {id: 2, name: 'Komal', salary: 30000},
+                {id: 3, name: 'Aditya', salary: 45000},
+                {id: 4, name: 'Riya', salary: 15000}
+            ];
+
+            // Fixed ID for find-by-ID method
+            $scope.targetId = 2;   // Change this if needed
+
+            $scope.result = {};
+
+            // Find employee by ID → Then check salary > 25000
+            $scope.findById = function () {
+                let found = null;
+
+                // Find employee by ID
+                for (let i = 0; i < $scope.employees.length; i++) {
+                    if ($scope.employees[i].id == $scope.targetId) {
+                        found = $scope.employees[i];
+                        break;
+                    }
+                }
+
+                if (found) {
+                    if (found.salary > 25000) {
+                        $scope.result = {
+                            name: found.name,
+                            salary: found.salary,
+                            message: "Salary is greater than 25000 ✔"
+                        };
+                    } else {
+                        $scope.result = {
+                            name: found.name,
+                            salary: found.salary,
+                            message: "Salary is NOT greater than 25000 ❌"
+                        };
+                    }
+                } else {
+                    $scope.result = {
+                        name: "Not found",
+                        salary: "-",
+                        message: "Employee with this ID does not exist"
+                    };
+                }
+            };
+
+        });
+    </script>
+
+</body>
+</html>

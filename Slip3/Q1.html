@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html ng-app>
+<head>
+    <meta charset="UTF-8">
+    <title>Games List - AngularJS</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-init="games=['Cricket','Football','Hockey','Badminton','Volleyball']; showList=false">
+
+    <h2>Games List Using AngularJS</h2>
+    <button ng-click="showList = true">
+        Show Games
+    </button>
+    <ul ng-show="showList">
+        <li ng-repeat="g in games">
+            <span ng-bind="g"></span>
+        </li>
+    </ul>
+
+</body>
+</html>
